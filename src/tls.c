@@ -170,9 +170,11 @@ static void tlsInit(void) {
     initCryptoLocks();
 #endif
 
+#ifndef OPENSSL_IS_AWSLC
     if (!RAND_poll()) {
         serverLog(LL_WARNING, "OpenSSL: Failed to seed random number generator.");
     }
+#endif
 
     pending_list = listCreate();
 }
